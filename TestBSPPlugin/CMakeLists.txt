@@ -6,7 +6,9 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 # This logic is now common to all platforms. We need to find the libraries
 # on the build machine in order to link against them.
-find_package(MediMuse 1.2.0 REQUIRED)
+if (NOT TARGET MediMuse_api)
+    find_package(MediMuse 1.2.0 REQUIRED)
+endif()
 
 add_library(${PROJECT_NAME} SHARED
         TestBSPPlugin.cpp
