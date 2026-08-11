@@ -16,3 +16,6 @@ add_library(${PROJECT_NAME} SHARED
 
 
 target_link_libraries(${PROJECT_NAME} PRIVATE MediMuse_api)
+
+#required for windows builds to export symbols from the DLL
+target_compile_definitions(TestBSPPlugin PRIVATE MAPLEMUSE_EXPORTS)
