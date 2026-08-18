@@ -10,12 +10,31 @@ if (NOT TARGET MediMuse_api)
     find_package(MediMuse 1.2.0 REQUIRED)
 endif()
 
-add_library(${PROJECT_NAME} SHARED
+add_library(TestBSPPlugin MODULE
         TestBSPPlugin.cpp
         TestBSPPlugin.h)
+if(APPLE)
+set_target_properties(TestBSPPlugin  PROPERTIES
+        SUFFIX ".dylib"
+)
+endif()
 
-
-target_link_libraries(${PROJECT_NAME} PRIVATE MediMuse_api)
+target_link_libraries(TestBSPPlugin PRIVATE MediMuse_api)
 
 #required for windows builds to export symbols from the DLL
 target_compile_definitions(TestBSPPlugin PRIVATE MAPLEMUSE_EXPORTS)
+if(WIN32)
+    set_target_properties(TestBSPPlugin PROPERTIES PREFIX "")
+    install(TARGETS TestBSPPlugin
+            DESTINATION bin/medimuse/plugins/TestBSPPlugin
+            COMPONENT main
+    )
+
+else()
+    # Explicitly map RUNTIME (.dll) and LIBRARY (.so) destinations
+    install(TARGETS TestBSPPlugin
+            DESTINATION ${CMAKE_INSTALL_LIBDIR}/medimuse/plugins/TestBSPPlugin
+            COMPONENT main
+    )
+
+endif()
