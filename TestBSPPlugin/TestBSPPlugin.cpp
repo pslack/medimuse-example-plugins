@@ -31,7 +31,6 @@ TestBSPPlugin::TestBSPPlugin() {
 }
 
 TestBSPPlugin::~TestBSPPlugin() {
-    DBG("TsetBSPPlugin::~TestBSPPlugin");
     parameterPointers.clear();
 }
 
